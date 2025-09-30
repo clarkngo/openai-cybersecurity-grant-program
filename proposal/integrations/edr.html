@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDR - CrowdStrike</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .priority-high { color: red; font-weight: bold; }
+        .priority-medium { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>EDR - CrowdStrike</h1>
+    <table>
+        <tr>
+            <th>Alert</th>
+            <th>Priority</th>
+            <th>Hostname</th>
+            <th>Timestamp</th>
+        </tr>
+        <tr>
+            <td>Malware detected: Trojan.GenericKD.312345</td>
+            <td class="priority-high">High</td>
+            <td>workstation-123</td>
+            <td>2025-09-30 10:05:00</td>
+        </tr>
+        <tr>
+            <td>Unusual process execution: powershell.exe</td>
+            <td class="priority-medium">Medium</td>
+            <td>server-db-01</td>
+            <td>2025-09-30 09:45:00</td>
+        </tr>
+    </table>
+</body>
+</html>

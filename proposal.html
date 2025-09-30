@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Guardian Proposal</title>
+</head>
+<body>
+    <h1>The "Single Pane of Glass" Chat Interface</h1>
+    <p>The concept you've described is known in the industry as ChatOps, a collaboration model that centralizes people, tools, and processes into a transparent workflow, often in a chat platform like Slack or Microsoft Teams. This approach significantly reduces the cognitive load and context-switching that on-call engineers face when managing incidents across multiple tools and dashboards.</p>
+    <p>The provided Control Center documentation already hints at this model by pushing high-priority alerts to a specific Slack channel, #ads_p1p2_alerts. Your idea takes this a step further by proposing a unified interface where all actions are taken, not just alerts received.</p>
+
+    <h2>Current State of the Technology</h2>
+    <p>The market is moving in this direction, with various companies offering solutions that integrate with chat platforms:</p>
+    <ul>
+        <li><strong>Incident Management Platforms:</strong> Companies like Incident.io, Splunk On-Call, and Opsgenie offer comprehensive on-call management tools that integrate deeply with chat applications like Slack and Microsoft Teams.</li>
+        <li><strong>AIOps Solutions:</strong> Platforms such as BigPanda use AI to correlate alerts and automate workflows, which can then be displayed in a consolidated view.</li>
+        <li><strong>Unified Communication Platforms:</strong> Companies like Tidio and Dialpad provide a single interface to manage all customer communications, and this model is being adapted for internal operations.</li>
+    </ul>
+    <p>However, the existing solutions often fall short of a truly intelligent, AI-powered system that can reason and respond conversationally. They are primarily a way to centralize alerts and trigger pre-defined playbooks. Your proposal can fill this gap by focusing on the conversational AI component.</p>
+
+    <h2>Proposal Framework: "Project Guardian" - The Conversational AI On-Call Assistant</h2>
+    <p>This proposal would be a perfect fit for the OpenAI grant because it focuses on a novel application of AI to solve a well-understood problem.</p>
+
+    <h3>1. The Challenge</h3>
+    <p>The current manual on-call workflow at eBay, as detailed in the Control Center documentation, is inefficient and reactive. An on-call developer has to manually check alerts in Slack, correlate them with data in the Control Center (e.g., changes, metrics), and then use SOPs to resolve the incident. This process is ripe for disruption.</p>
+
+    <h3>2. Proposed Solution</h3>
+    <p>We propose to build "Project Guardian," a conversational AI assistant that acts as a single, unified chat interface for the on-call engineer. This assistant would live in a dedicated Slack or Teams channel and would be the sole point of interaction for incident management during a shift.</p>
+    <p>The on-call engineer would "chat" with the assistant, which would be powered by a fine-tuned large language model (LLM) designed for incident response.</p>
+
+    <h4>Key Features of the "Guardian" AI:</h4>
+    <ul>
+        <li><strong>Intelligent Alert Aggregation:</strong> Instead of separate alerts in different channels, the AI would provide a single, prioritized feed of active and new incidents. It would summarize all relevant information from the Control Center's data sources—including metrics, changes, and historical incidents—into a single, coherent message, eliminating the need for context-switching.</li>
+        <li><strong>Conversational Triage and Root Cause Analysis:</strong> The on-call engineer could simply ask, "Guardian, what's causing the P1 alert on PLS Revenue?" The AI would then perform an automated analysis by cross-referencing the revenue drop with the recent "Changes" timeline, anomolies in other metrics (like impressions or clicks), and historical data. It would then present a concise summary of the likely root cause.</li>
+        <li><strong>Dynamic SOP Execution:</strong> When an on-call engineer identifies a potential fix, they could command the AI directly in the chat, for example: "Guardian, restart the ad-attribution-charging service." The AI would execute the command, confirm its success, and update the incident ticket automatically.</li>
+        <li><strong>Proactive Recommendations:</strong> The AI would go beyond a reactive role. It could analyze a series of alerts and proactively recommend a resolution before a P1 incident is officially triggered. For example, if it detects a small but growing discrepancy in PLS and PLA revenue data, it could suggest checking the data source for a potential lag.</li>
+    </ul>
+
+    <h3>3. Impact and Public Benefit</h3>
+    <p>This project's core output would be a generalizable, open-source framework for building conversational AI assistants for incident response. The findings and the AI's training data would be made public (in an anonymized format) so that other organizations could apply the same principles.</p>
+    <p>This would create a paradigm shift in how on-call work is performed, reducing response times, minimizing human error, and lowering the barrier to entry for junior engineers by providing them with an intelligent co-pilot. While this proposal starts with ads infrastructure, its direct application to cybersecurity is obvious and powerful. The same AI could be trained on security logs to triage malware alerts, unauthorized access attempts, and other cyber threats.</p>
+</body>
+</html>

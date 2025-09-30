@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Guardian Demo</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .main-container {
+            display: flex;
+            width: 80%;
+            max-width: 1200px;
+            height: 90%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .chat-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-window {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        .user-message {
+            background-color: #dcf8c6;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .guardian-message {
+            background-color: #f1f0f0;
+            align-self: flex-start;
+        }
+        .integration-details {
+            border: 1px solid #ddd;
+            background-color: #fff;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        .input-container {
+            display: flex;
+            padding: 10px;
+        }
+        #user-input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        #send-button {
+            border: none;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        .integrations-container {
+            width: 250px;
+            padding: 20px;
+            border-left: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        .integration {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .integration-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .integration-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #28a745;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="chat-container">
+            <div class="chat-window" id="chat-window">
+                <div class="message guardian-message">
+                    <p><strong>Guardian:</strong> Hello! I am Project Guardian. You can ask me to 'check for threats'.</p>
+                </div>
+            </div>
+            <div class="input-container">
+                <input type="text" id="user-input" placeholder="Type your message...">
+                <button id="send-button">Send</button>
+            </div>
+        </div>
+        <div class="integrations-container">
+            <h2>Integrations</h2>
+            <div class="integration" onclick="window.open('integrations/siem.html', '_blank')">
+                <div class="integration-logo">SIEM</div>
+                <span>QRadar</span>
+                <div class="integration-status"></div>
+            </div>
+            <div class="integration" onclick="window.open('integrations/edr.html', '_blank')">
+                <div class="integration-logo">EDR</div>
+                <span>CrowdStrike</span>
+                <div class="integration-status"></div>
+            </div>
+            <div class="integration" onclick="window.open('integrations/ti.html', '_blank')">
+                <div class="integration-logo">TI</div>
+                <span>Threat Intel</span>
+                <div class="integration-status"></div>
+            </div>
+            <div class="integration" onclick="window.open('integrations/soar.html', '_blank')">
+                <div class="integration-logo">SOAR</div>
+                <span>Playbooks</span>
+                <div class="integration-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        let scenarioState = 0;
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const userMessage = userInput.value.trim();
+            if (userMessage) {
+                appendMessage(userMessage, 'user');
+                userInput.value = '';
+                getGuardianResponse(userMessage);
+            }
+        }
+
+        function appendMessage(message, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender + '-message');
+            messageElement.innerHTML = `<p><strong>${sender === 'user' ? 'You' : 'Guardian'}:</strong> ${message}</p>`;
+            chatWindow.appendChild(messageElement);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function getGuardianResponse(userMessage) {
+            let guardianResponse = "I'm sorry, I don't understand that command.";
+
+            if (scenarioState === 0 && userMessage.toLowerCase().includes('check for threats')) {
+                guardianResponse = `I have detected a high-priority alert.
+                    <div class="integration-details">
+                        <strong>SIEM Alert:</strong><br>
+                        <strong>Priority:</strong> High<br>
+                        <strong>Details:</strong> Suspicious login from unrecognized IP (123.45.67.89) on the main database server.
+                    </div>
+                    You can ask me to <strong>investigate</strong>.`;
+                scenarioState = 1;
+            } else if (scenarioState === 1 && userMessage.toLowerCase().includes('investigate')) {
+                guardianResponse = `Correlating data from EDR and Threat Intelligence...
+                    <div class="integration-details">
+                        <strong>EDR Alert:</strong><br>
+                        <strong>Hostname:</strong> workstation-123<br>
+                        <strong>Details:</strong> Malware detected: Trojan.GenericKD.312345<br><br>
+                        <strong>Threat Intel:</strong><br>
+                        <strong>Indicator:</strong> 123.45.67.89 is a known malicious IP.<br>
+                        <strong>Source:</strong> Abuse.ch
+                    </div>
+                    The initial access point appears to be a phishing email opened by user 'clark'. You can ask me to <strong>remediate</strong>.`;
+                scenarioState = 2;
+            } else if (scenarioState === 2 && userMessage.toLowerCase().includes('remediate')) {
+                guardianResponse = `Executing SOAR playbook...
+                    <div class="integration-details">
+                        <strong>Action:</strong> Isolate Host (workstation-123)<br>
+                        <strong>Status:</strong> Success<br><br>
+                        <strong>Action:</strong> Block IP (123.45.67.89)<br>
+                        <strong>Status:</strong> Success
+                    </div>
+                    The threat has been contained.`;
+                scenarioState = 0;
+            } else {
+                 guardianResponse = "I'm sorry, I don't understand that command. Please follow the scenario.";
+            }
+
+            setTimeout(() => {
+                appendMessage(guardianResponse, 'guardian');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
