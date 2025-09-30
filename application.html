@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI Cybersecurity Grant Program Application</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #1a1a1a;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .placeholder {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>OpenAI Cybersecurity Grant Program Application</h1>
+
+        <h2>Step 1: Applicant Information</h2>
+        <p><strong>First Name:</strong> Clark</p>
+        <p><strong>Last Name:</strong> ngo</p>
+        <p><strong>Email:</strong> ngoclarkjason@cityuniversity.edu</p>
+        <p><strong>Company or University:</strong> City University of Seattle</p>
+        <p><strong>Role / Title:</strong> AI Engineer</p>
+        <p><strong>LinkedIn:</strong> <span class="placeholder">[Placeholder: Your LinkedIn Profile URL]</span></p>
+        <p><strong>Other people working with you on this project:</strong></p>
+        <ul>
+            <li>No other people for now</li>
+        </ul>
+        <p><strong>Additional notes:</strong></p>
+        <p>The proposed technology is informed by extensive experience managing and automating incident response across large-scale, high-volume, real-time data infrastructure, which directly mirrors the challenges found in modern SOC environments. We believe this experience uniquely positions the team to bridge the gap between production engineering and cybersecurity automation.</p>
+
+        <h2>Step 2: Project Proposal</h2>
+        <h3>Project Title: Conversational AI for High-Fidelity Incident Triage and Response</h3>
+        <p><strong>Project Proposal (Complete Text):</strong></p>
+        <p>Project Guardian proposes to develop and open-source a novel conversational AI framework designed to serve as the single, unified command interface for Security Operations Center (SOC) analysts. Today’s AI and automation tools (SOAR/SIEM) are highly effective at executing predefined workflows but fall short in complex, ambiguous triage and reasoning. Analysts are forced to manually correlate fragmented alerts from numerous systems (SIEM, EDR, Threat Intel), resulting in high Mean Time to Respond (MTTR) and severe analyst burnout.</p>
+        <p>Guardian solves this by utilizing a fine-tuned Large Language Model (LLM) to:</p>
+        <ul>
+            <li><strong>Intelligently Correlate and Reason:</strong> Ingest thousands of low-level alerts and conversational context, correlating them into a single, high-fidelity security incident with a proposed root cause and attack narrative. This addresses the limitation of rigid "If X, then Y" SOAR playbooks.</li>
+            <li><strong>Enable Chat-Native Response:</strong> Allow analysts to investigate, enrich, and execute complex remediation actions using natural language commands directly within a chat platform (e.g., "Guardian, isolate host X and check user Y's login history").</li>
+            <li><strong>Create a Human-in-the-Loop Feedback Engine:</strong> Capture the analyst's ultimate decision, corrections, and contextual expertise to continuously fine-tune the LLM, ensuring rapid improvement on novel and zero-day threats.</li>
+        </ul>
+        <p><strong>Methodology:</strong></p>
+        <ul>
+            <li><strong>AI Models:</strong> We propose using an OpenAI model (e.g., GPT-4 or GPT-3.5-Turbo) as the Guardian AI Core, fine-tuned for security terminology and high-stakes reasoning.</li>
+            <li><strong>New Datasets:</strong> We will create two critical synthetic datasets for maximal public benefit:
+                <ul>
+                    <li><strong>Synthetic Multi-Source Incident Correlation Dataset (Open-Source):</strong> Pairs fragmented, ambiguous alerts with the AI-generated correlation narrative and the human-validated root cause.</li>
+                    <li><strong>Conversational Remediation Dataset (Open-Source):</strong> Maps natural language commands (e.g., "disable user X") to their corresponding SOAR API calls and parameters.</li>
+                </ul>
+            </li>
+            <li><strong>Public Benefit:</strong> All source code, architecture, model prompting structure, and the two synthetic datasets will be released under an open-source license (e.g., Apache 2.0) on GitHub. We will publish technical blog posts detailing the prompt engineering techniques used for complex reasoning.</li>
+        </ul>
+        <p><strong>What problem are you trying to solve? (200 words max)</strong></p>
+        <p>Current SOCs suffer from Alert Sprawl and Contextual Blindness. Security teams are overwhelmed by a high volume (60-80% noise) of fragmented alerts originating from siloed systems (SIEM, EDR, Threat Intel). Existing SOAR tools are limited to rigid, predefined playbooks and cannot handle the ambiguity of sophisticated, multi-stage attacks that manifest as subtle, low-priority events across disparate logs. The consequence is severe analyst burnout and lengthy Mean Time to Respond (MTTR), which averages 30-60 minutes just for initial triage and data correlation per complex incident. We are solving the critical bottleneck of LLM reasoning applied to complex data correlation to deliver actionable, real-time threat analysis directly through a single, conversational interface. Our goal is to compress manual triage time by 90% and elevate the discourse on defensive AI reasoning.</p>
+        <p><strong>Link to a PDF version of the proposal, if necessary:</strong> <span class="placeholder">[Placeholder: Link to PDF]</span></p>
+        <p><strong>Link to relevant papers on which you’re an author:</strong> <span class="placeholder">[Placeholder: List any relevant papers and descriptions here]</span></p>
+        
+        <h3>Project timeline:</h3>
+        <ul>
+            <li><strong>Month 1-2: Setup and Data Ingestion:</strong> Finalize API integration layer (Connector Hub) to simulate data ingestion from mock SIEM/EDR/Threat Intel feeds. Initial fine-tuning of the base LLM for security terminology and SOAR playbook mapping.</li>
+            <li><strong>Month 3-4: Core Development & Conversational Triage:</strong> Develop the Guardian AI Core to perform the correlation task and output a single, prioritized incident summary. Build the Chat Interface (Slack/Teams compatible bot) and test conversational investigation flows.</li>
+            <li><strong>Month 5-6: Human-in-the-Loop & Open Sourcing:</strong> Implement and test the Human-in-the-Loop (HIL) Feedback Module to capture analyst corrections. Generate the final synthetic datasets and release the complete, documented open-source framework.</li>
+        </ul>
+
+        <h3>Requested funding / API credits / resources needed:</h3>
+        <p>We are applying for the Full Research Grant of $50,000 USD (Direct Funding + API Credits).</p>
+        <p><strong>Justification:</strong></p>
+        <p>The funds will cover the following:</p>
+        <ul>
+            <li><strong>Personnel Costs (Direct Funding):</strong> Support for the Principal Developer/Architect and the dedicated ML Engineer/Researcher for the 6-month focused development period ($40,000).</li>
+            <li><strong>API/Compute Credits (API Credits/Direct Funding):</strong> Costs associated with intensive LLM fine-tuning, training runs on the synthetic datasets, and high-volume, real-time inference testing of the Guardian AI Core ($10,000).</li>
+        </ul>
+        <p>This investment will deliver the full, documented open-source framework and two critical synthetic datasets, ensuring the maximum public benefit and measurability for the community.</p>
+    </div>
+</body>
+</html>
